@@ -1,10 +1,9 @@
-# Cursor Product Builder
+# Product Builder
 
-> Turn Cursor into a full-stack AI product builder. Describe what you want, get working code.
+> Turn your AI coding agent into a full-stack product builder. Describe what you want, get working code.
 
-Inspired by [imagine.dev](https://imagine.dev) - build real products through conversation, not prototypes.
+Inspired by [imagine.dev](https://imagine.dev) — build real products through conversation, not prototypes.
 
-[![Cursor 2.4+](https://img.shields.io/badge/Cursor-2.4%2B-blue)](https://cursor.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## What This Does
@@ -12,51 +11,48 @@ Inspired by [imagine.dev](https://imagine.dev) - build real products through con
 Instead of:
 ```
 User: Build me a dashboard
-Cursor: What framework? What features? What styling?
+Agent: What framework? What features? What styling?
 ```
 
 You get:
 ```
 User: Build me a dashboard
-Cursor: [Generates complete Next.js app with auth, database, API routes, and UI]
+Agent: [Generates complete Next.js app with auth, database, API routes, and UI]
+```
+
+## Install
+
+```bash
+# Universal install (Claude Code, Codex, Cursor, Cline, and 40+ agents)
+npx skills add oleg-koval/product-builder
+
+# Or install non-interactively
+npx skills add oleg-koval/product-builder -y -g
+```
+
+### Manual install
+
+```bash
+# Claude Code
+mkdir -p ~/.claude/skills/product-builder
+cp SKILL.md examples.md ~/.claude/skills/product-builder/
+
+# Cursor
+mkdir -p .cursor/skills/product-builder
+cp SKILL.md examples.md .cursor/skills/product-builder/
+
+# Codex
+mkdir -p .agents/skills/product-builder
+cp SKILL.md examples.md .agents/skills/product-builder/
 ```
 
 ## Features
 
-- **Ship immediately** - Working code, not explanations
-- **Full-stack defaults** - Auth, database, APIs included automatically
-- **Parallel subagents** - UI, schema, API, and test specialists (Cursor 2.4)
-- **Image generation** - Mockups and assets on demand
-- **Modern stack** - Next.js 14, TypeScript, Tailwind, Prisma, shadcn/ui
-
-## Quick Start
-
-```bash
-# Clone to your project
-git clone https://github.com/oleg-koval/cursor-product-builder.git
-cd cursor-product-builder
-
-# Copy to existing project (alternative)
-cp -r .cursor/ your-project/.cursor/
-cp AGENTS.md your-project/
-```
-
-Open in Cursor 2.4+ and start prompting.
-
-## Structure
-
-```
-.cursor/
-├── rules/
-│   └── imagine-builder.mdc    # Core behavior - "build, don't ask"
-└── agents/
-    ├── ui-designer.md         # Tailwind, shadcn, animations
-    ├── schema-architect.md    # Prisma, indexes, relations
-    ├── api-builder.md         # Routes, validation, auth
-    └── test-writer.md         # Vitest, RTL, Playwright
-AGENTS.md                      # Subagent coordination
-EXAMPLES.md                    # Ready-to-use prompts
-```
+- **Ship immediately** — Working code, not explanations
+- **Full-stack defaults** — Auth, database, APIs, UI, and tests included automatically
+- **Production patterns** — Zod validation, error handling, pagination, rate limiting
+- **Modern stack** — Next.js 14, TypeScript, Tailwind, Prisma, shadcn/ui
+- **Universal** — Works with any AI coding agent that supports skills
 
 ## Examples
 
@@ -75,36 +71,7 @@ Create a landing page for a fitness app with pricing and email signup.
 Build an inventory system with barcode scanning and low stock alerts.
 ```
 
-See [EXAMPLES.md](EXAMPLES.md) for more prompts.
-
-## Subagents (Cursor 2.4+)
-
-Specialized agents run in parallel for complex tasks:
-
-| Agent | Triggers On |
-|-------|-------------|
-| `@ui-designer` | Complex layouts, animations, theming |
-| `@schema-architect` | Database design, migrations |
-| `@api-builder` | REST endpoints, validation |
-| `@test-writer` | Unit, component, E2E tests |
-
-Explicit invocation:
-```
-Use @schema-architect to design a multi-tenant database
-```
-
-## Customization
-
-**Change tech stack** - Edit `.cursor/rules/imagine-builder.mdc`:
-```yaml
-## Tech Stack Defaults
-- **Frontend**: Vue 3 + Nuxt
-- **Database**: Drizzle ORM
-```
-
-**Add subagents** - Create `.cursor/agents/my-specialist.md`
-
-**Modify patterns** - Edit any agent file to change code patterns
+See [examples.md](examples.md) for more ready-to-use prompts.
 
 ## Default Stack
 
@@ -117,13 +84,24 @@ Use @schema-architect to design a multi-tenant database
 | Auth | NextAuth.js |
 | Validation | Zod |
 | State | React Query + Zustand |
+| Testing | Vitest + RTL + Playwright |
+
+The agent will follow whatever stack your project already uses. These are defaults for greenfield projects.
+
+## Customization
+
+Edit `SKILL.md` to change:
+- Default tech stack (swap Next.js for Nuxt, Prisma for Drizzle, etc.)
+- Code patterns and conventions
+- Testing requirements
+- File organization
 
 ## Contributing
 
 PRs welcome:
-- New subagent specialists
-- Alternative tech stack presets
 - Improved patterns
+- Alternative tech stack presets
+- Better examples
 
 ## License
 

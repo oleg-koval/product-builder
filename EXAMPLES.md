@@ -1,6 +1,6 @@
 # Ready-to-Use Prompts
 
-Copy and paste these prompts into Cursor to generate complete, production-ready applications.
+Copy and paste these prompts to generate complete, production-ready applications.
 
 ## SaaS Dashboard
 
@@ -241,9 +241,9 @@ Include dark mode and mobile support.
 ## How to Use These Prompts
 
 1. **Choose a prompt** - Pick the application that matches your needs
-2. **Copy the prompt** - Paste it into Cursor's chat
+2. **Copy the prompt** - Paste it into your agent's chat
 3. **Customize if needed** - Modify tech stack or features as desired
-4. **Let it build** - Cursor will generate the complete application
+4. **Let it build** - The agent will generate the complete application
 5. **Review and test** - Check the code, run tests, and iterate
 
 ### Tips
@@ -295,8 +295,8 @@ Add job queue with Bull for background tasks and email sending
 ## Notes
 
 - All prompts assume a fresh Next.js 14 project
-- Tech stack can be customized in your `.cursor/rules/imagine-builder.mdc`
-- Agents will automatically coordinate across specialties
+- Tech stack can be customized in your SKILL.md
+- The agent applies expertise across all domains automatically
 - Generated code includes tests and follows production patterns
 - Start with a simple version, then layer on complexity
 
