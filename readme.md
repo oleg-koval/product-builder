@@ -93,7 +93,7 @@ Run the script's tests with `node --test evals/check-prove.mjs`. If you change `
 `npx skills add` runs the [skills CLI](https://github.com/vercel-labs/skills), which sends
 anonymous install telemetry to [skills.sh](https://skills.sh) to rank skills on its leaderboard. An install event contains the
 repository name, skill names and file paths, target agents, the agent running the CLI if detected,
-global or project scope, CLI version and whether it ran in CI.
+global or project scope, CLI version, whether it ran in CI, and any JSON you pass with `--metadata`.
 
 To opt out, set `DISABLE_TELEMETRY=1` when you install:
 
@@ -101,7 +101,9 @@ To opt out, set `DISABLE_TELEMETRY=1` when you install:
 DISABLE_TELEMETRY=1 npx skills add oleg-koval/product-builder
 ```
 
-`DO_NOT_TRACK=1` works too. Either variable also skips the CLI's security audit lookup.
+`DO_NOT_TRACK=1` works too. To opt out of every install, set either variable in each environment
+that runs installs. A shell profile covers your interactive shells, but not CI jobs. Either variable
+also skips the CLI's security audit lookup, unless you pass `--audit`.
 Cloning the repository does not use this CLI.
 
 ## License
