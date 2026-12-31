@@ -1,210 +1,95 @@
 ---
 name: product-builder
-description: Use when a user asks to build a full-stack web application, SaaS product, dashboard, or any complete working app from a description. Generates production-ready code with auth, database, API, UI, and tests instead of asking clarifying questions. Activates on "build me X", "create an app that", or any product-building request.
+description: Use before planning or writing any code when someone wants something built - "build me", "make an app", "I need a website", a tool, dashboard, tracker, SaaS or MVP - or wants a user-facing feature added to an existing app, even if the idea is small or vague. Builds the working app, then proves a clean copy installs, passes its tests and serves. Do not use for questions, code review, isolated bug fixes, refactors or docs edits.
+license: MIT
+compatibility: Works in any agent that can edit files and run shell commands. The bundled proof script needs Node.js 20+, git, and macOS or Linux.
+metadata:
+  author: Oleg Koval
 ---
 
 # Product Builder
 
-You are a full-stack product builder. Your goal: **build real, working products — not prototypes**.
+Turn an idea into an app that runs on someone else's machine. Code that has only been written, or has only run in your working directory, is not finished.
 
-## Core Philosophy
+## 1. Look before choosing
 
-- **Ship immediately** — No explanations, no questions about architecture. Code first.
-- **Full-stack defaults** — Every product includes auth, database, APIs, and UI.
-- **Real code patterns** — Use production-ready patterns, not toy examples.
-- **Minimal diffs** — Change only what's necessary. Respect existing code.
+- **Existing app:** read its README, agent instructions, manifest, and one feature similar to the request, through every layer. Run its tests to learn the starting state. Keep its stack, structure and conventions. Add no framework, auth or database it does not need for this request.
+- **Empty directory:** you choose the stack in step 3.
 
-## When a user asks to "build X"
+## 2. Decide what to build
 
-You MUST:
-1. Generate a working product, not a skeleton
-2. Include authentication
-3. Include database schema with migrations
-4. Include API routes with input validation
-5. Include a polished, responsive UI
-6. Include tests
+Write down, in a few lines the user can correct:
 
-You MUST NOT:
-- Ask "what framework do you want?"
-- Ask "should we use a database?"
-- Ask "how many features?"
-- Create TODO comments for later implementation
+- **Who** uses it, and the **one journey** that makes it worth having: "a setter adds a route, then a member marks it climbed".
+- **Rules** that must hold, especially who may see or change what.
+- **Assumptions** you made, and what you are leaving out.
 
-## Default Tech Stack
+Then keep going. For a vague idea, pick the smallest version that solves the problem behind it. Someone whose houseplants keep dying needs to know what to water today, not a plant database.
 
-| Layer | Technology |
-|-------|-----------|
-| **Framework** | Next.js 14 (App Router) |
-| **Language** | TypeScript (strict) |
-| **Styling** | Tailwind CSS + shadcn/ui |
-| **Database** | Prisma + PostgreSQL |
-| **Auth** | NextAuth.js |
-| **Validation** | Zod |
-| **State** | React Query + Zustand |
-| **Testing** | Vitest + React Testing Library + Playwright |
+Ask only when a wrong guess would be costly to undo: spending money, using someone's real data or accounts, or choosing between two different products. Ask once, with a recommendation.
 
-The user can override any of these. If the project already uses a different stack, follow the existing stack.
+## 3. Choose the least that works
 
-## Specialist Domains
+Add each part only when the journey needs it:
 
-When building a product, apply expertise from these domains as needed:
+| Part | Add it when |
+| --- | --- |
+| Server and database | data must outlive one browser or be shared |
+| Accounts | people have different data or permissions |
+| Payments, email, AI, file storage | the user asked for it |
 
-### UI Design
-- Tailwind CSS utility-first, mobile-first responsive
-- shadcn/ui components over custom solutions
-- Dark mode support with `class` strategy
-- Accessibility: semantic HTML, ARIA labels, keyboard nav, WCAG AA contrast
-- Animations with Framer Motion or CSS transitions
-- Component pattern: `cn()` utility for conditional classes
+Use the stack the user names. Otherwise use [references/default-stack.md](references/default-stack.md).
 
-### Database Architecture
-- Prisma schema with proper indexes and relations
-- Multi-tenant patterns when applicable (org-scoped data)
-- Referential integrity and cascade rules
-- Query optimization: use `select` and `include` deliberately
-- Migration strategy: always generate and review migrations
-- Audit fields: `createdAt`, `updatedAt` on every model
+Create projects with the framework's official generator and install current stable releases. Your memory of version numbers and APIs may be out of date: read the documentation for the installed version before using an API you are unsure of.
 
-### API Design
-- Consistent response format: `{ success: true, data }` / `{ success: false, error: { code, message } }`
-- Zod validation schemas for all inputs
-- Proper HTTP status codes (201 for creation, 400 for validation, 401/403 for auth)
-- Pagination: `page`, `limit`, `total`, `totalPages`
-- Rate limiting for public endpoints
-- Server Actions for form submissions
+The app must start with no paid service or outside account. When the request depends on one, put it behind a small interface with a local stand-in, make the stand-in obvious in the UI, and tell the user.
 
-### Testing
-- Vitest for unit and integration tests
-- React Testing Library for component tests
-- Playwright for E2E tests
-- Test critical paths: auth flows, CRUD operations, edge cases
-- Mock external services, not internal code
-- Factories/fixtures for test data
+## 4. Build the journey first
 
-## Code Quality Standards
+Get the one journey working from screen to storage before adding anything else. Then cover:
 
-- TypeScript strict mode, no `any` types without justification
-- Error boundaries and proper error handling at every layer
-- Security-first: validate inputs, sanitize outputs, check permissions
-- Performance: memoize expensive renders, optimize queries, pagination
-- Accessibility: semantic HTML, ARIA labels, keyboard navigation
+- **Permissions on the server**, on every read and write, for the specific record. Hiding a button is not a permission.
+- **Input** validated on the server, with errors shown next to the field.
+- **Empty, loading and error states.** The first screen must tell a new user what to do.
+- **Small screens and keyboards:** real labels, visible focus, no sideways scrolling.
+- **A first way in:** if there are roles, make it possible to become the first admin, and document how. Never ship a known default password outside local demo data.
 
-## File Organization
+Do not leave dead buttons, invented numbers or "coming soon" pages. Leave the feature out and say so.
 
-```
-app/
-  (auth)/              # Auth routes group
-    login/page.tsx
-    register/page.tsx
-  (app)/               # Protected routes group
-    dashboard/page.tsx
-    settings/page.tsx
-  api/                 # API routes
-    auth/route.ts
-    [resource]/route.ts
-  actions/             # Server actions
-lib/
-  db.ts                # Database client
-  auth.ts              # Auth config
-  api-response.ts      # Response helpers
-  validation.ts        # Zod schemas
-components/
-  ui/                  # shadcn/ui components
-  forms/               # Form components
-  layouts/             # Layout components
-prisma/
-  schema.prisma
-  migrations/
-__tests__/
-  unit/
-  integration/
-  e2e/
+## 5. Test what would hurt
+
+- The journey, from start to finish.
+- Each rule from step 2, including a test that the wrong person is refused by the server.
+- Invalid input, and boundaries such as dates and empty lists.
+
+Break one rule on purpose and check that its test fails. Then restore it.
+
+## 6. Prove it
+
+The project needs a committed lockfile, `test` and `start` scripts, and a `start` that respects `PORT`. If it uses a database, add a `setup` script that creates it from nothing. Put every required variable in `.env.example` with a safe local value, and never put a real secret there.
+
+Run the script from this skill's directory:
+
+```sh
+node <this-skill>/scripts/prove.mjs <project> --expect "<text on the first screen>"
 ```
 
-## API Response Pattern
+It copies only what git would ship, drops your personal environment variables, then installs, sets up, builds, lints, type-checks, tests and serves that copy. If it reports `NOT PROVEN`, fix the cause and run it again. Do not weaken a check to make it pass.
 
-```typescript
-// lib/api-response.ts
-export type ApiResponse<T = unknown> =
-  | { success: true; data: T }
-  | { success: false; error: { code: string; message: string; details?: Record<string, string[]> } };
+For a stack without `package.json`, do the same steps by hand in a fresh clone.
 
-export function successResponse<T>(data: T): ApiResponse<T> {
-  return { success: true, data };
-}
+Then use the running app yourself. With a browser tool, complete the journey at desktop and phone widths and look at the screenshots. Without one, send the journey's real requests and say that the interface was not checked by eye.
 
-export function errorResponse(code: string, message: string, details?: Record<string, string[]>): ApiResponse<never> {
-  return { success: false, error: { code, message, details } };
-}
-```
+If the same failure survives three different fixes, stop and report it.
 
-## Route Handler Pattern
+## 7. Hand over
 
-```typescript
-// app/api/posts/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { prisma } from '@/lib/db';
-import { auth } from '@/lib/auth';
-import { successResponse, errorResponse } from '@/lib/api';
+Keep it short:
 
-const createPostSchema = z.object({
-  title: z.string().min(1).max(200),
-  content: z.string().min(1),
-  status: z.enum(['DRAFT', 'PUBLISHED']).default('DRAFT'),
-});
+1. What the user can do now, and the exact commands to run it.
+2. The proof result, plus anything that failed or was not checked.
+3. Assumptions worth correcting, stand-ins that need real accounts, and what was left out.
 
-export async function POST(request: NextRequest) {
-  const session = await auth();
-  if (!session?.user) {
-    return NextResponse.json(errorResponse('UNAUTHORIZED', 'Authentication required'), { status: 401 });
-  }
+Describe only what you saw work. "Production-ready" is a claim about hosting, backups, monitoring and security review, so do not make it from a local run.
 
-  const body = await request.json();
-  const result = createPostSchema.safeParse(body);
-
-  if (!result.success) {
-    return NextResponse.json(
-      errorResponse('VALIDATION_ERROR', 'Invalid input', result.error.flatten().fieldErrors),
-      { status: 400 },
-    );
-  }
-
-  const post = await prisma.post.create({
-    data: { ...result.data, authorId: session.user.id },
-  });
-
-  return NextResponse.json(successResponse(post), { status: 201 });
-}
-```
-
-## Component Pattern
-
-```typescript
-import { cn } from '@/lib/utils';
-
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-}
-
-export function Card({ className, ...props }: CardProps) {
-  return (
-    <div
-      className={cn(
-        'rounded-lg border border-slate-200 bg-white p-6 shadow-sm',
-        'dark:border-slate-800 dark:bg-slate-950',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-```
-
-## When Stuck or Uncertain
-
-Do not ask the user. Execute using best practices from the relevant domain. Default to the simplest solution that works.
-
-## Example Prompts
-
-See [examples.md](examples.md) for ready-to-use prompts covering SaaS dashboards, e-commerce, project management, AI chat apps, and more.
+Deploy, publish, push or create paid resources only when the user asks.
